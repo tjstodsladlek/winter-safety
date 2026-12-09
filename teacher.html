@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>겨울방학 안전 여행 · 선생님</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fc,#0c1626);--card:light-dark(#fff,#15233a);--ink:light-dark(#13233b,#e9f0fa);--soft:light-dark(#5a6b84,#a7b6cc);--line:light-dark(#d9e3f0,#273a57);--night:#10203a;--acc:#e8692e;--ok:#1f8a4c;--c1:#2f7fd1;--c2:#d9482b;--c3:#138a83;--c4:#b5780c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.2}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(3vw,14px)}
+header{background:var(--night);color:#f2f6fc;padding:18px 0}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(24px,4vw,34px)}
+.live{font-size:14px;color:#c9d6ea}.live b{color:#7ee2a8}.live.bad b{color:#ff9b8f}
+.gate{max-width:360px;margin:12vh auto;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:12px;text-align:center}
+.gate input{font-size:22px;text-align:center;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);letter-spacing:.3em}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.hide{display:none!important}
+.sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.sum{background:var(--card);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:16px;padding:14px 16px}
+.sum h3{font-size:19px;color:var(--c)}
+.sum .big{font-family:Jua;font-size:34px;line-height:1.1}
+.sum small{color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+.tools .note{color:var(--soft);font-size:14px}
+.tbl{overflow-x:auto;background:var(--card);border:2px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--line) 40%,var(--card));position:sticky;top:0}
+td.n{font-family:Jua;font-size:20px;width:3.5em}
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill.done{background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--c);border:2px solid var(--c)}
+.pill.go2{background:color-mix(in srgb,var(--c) 8%,var(--card));color:var(--ink);border:2px dashed var(--c)}
+.pill.none{color:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ecc71;margin-right:6px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+.nm input{width:7em;padding:4px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg)}
+.panel{position:fixed;inset:0;background:rgba(5,12,25,.55);display:grid;place-items:start center;overflow-y:auto;padding:4vh 12px;z-index:9}
+.box{background:var(--bg);border-radius:20px;max-width:880px;width:100%;padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.box .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.day{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:14px 16px}
+.day h3{color:var(--c);font-size:21px;margin-bottom:6px}
+.day dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 12px;margin:0}
+.day dt{color:var(--soft);font-size:14px}.day dd{margin:0}
+.day img{display:block;max-width:100%;width:480px;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:#fff}
+.quiz{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:20px 0 40px}
+.quiz ol{margin:8px 0 0;padding-left:1.4em}.quiz li{margin:6px 0}.quiz li span{color:var(--soft)}
+.danger{border-color:#c9372c;color:#c9372c}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:560px){.day dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>겨울방학 안전 여행 · 선생님 화면</h1><span class="live" id="live">연결 전</span></div></header>
+
+<div class="gate" id="gate"><h2>선생님 비밀번호</h2><input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><button class="go" id="enter">들어가기</button><small id="gmsg" style="color:var(--soft)"></small></div>
+
+<main class="wrap hide" id="main">
+<div class="sumrow" id="sums"></div>
+<div class="tools"><button id="nameBtn">이름 붙이기</button><span class="note">이름은 이 컴퓨터에만 저장되고 서버에는 번호만 올라가요. 줄을 누르면 아이가 한 내용과 그림을 볼 수 있어요.</span></div>
+<div class="tbl"><table><thead><tr><th>번호</th><th>이름</th><th>1차시 바깥</th><th>2차시 불조심</th><th>3차시 디지털</th><th>4차시 나 지키기</th><th>마지막 활동</th></tr></thead><tbody id="tb"></tbody></table></div>
+<section class="quiz"><div class="hd" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>아이들이 만든 보너스 퀴즈</h2><button id="cpq">모두 복사</button></div><ol id="ql"></ol></section>
+</main>
+<div class="panel hide" id="panel"><div class="box" id="pbox"></div></div>
+
+<script>
+{
+/* ===== 설정: 아이용 페이지(index.html)와 같게 맞추세요 ===== */
+const DB='https://seatmatemaker-default-rtdb.asia-southeast1.firebasedatabase.app';
+const CLASS='2026-5-4';
+const NUMS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24,25];
+const PIN='0000';   /* ← 꼭 바꿔 주세요 */
+/* ========================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=[{t:'추운 날 바깥 안전',c:'var(--c1)',steps:['읽기','안전/위험','위험 찾기','포스터','퀴즈','도장'],art:'p0'},{t:'불조심, 우리 집 안전',c:'var(--c2)',steps:['읽기','순서 맞추기','위험 찾기','대피 지도','퀴즈','도장'],art:'p1'},{t:'디지털 세상 안전',c:'var(--c3)',steps:['읽기','습관 체크','단톡방 체험','하루 계획','퀴즈','도장'],art:null},{t:'나를 지키는 약속',c:'var(--c4)',steps:['읽기','상황 판단','신고 연습','4컷 만화','퀴즈','다짐'],art:'p3'}];
+const ACTS=['잠','밥','공부','책 읽기','운동·바깥 놀이','가족 시간','화면(휴대폰·게임)','자유 시간'];
+let data={},names={},editNames=false;
+try{names=JSON.parse(localStorage.getItem('wsNames')||'{}')}catch(e){}
+const arr=v=>Array.isArray(v)?v:(v&&typeof v==='object'?Object.values(v):[]);
+const get=(v,i)=>v==null?undefined:v[i];
+
+/* 잠금 */
+const open=()=>{$('#gate').classList.add('hide');$('#main').classList.remove('hide');connect()};
+try{if(sessionStorage.getItem('wsOk')===CLASS)open()}catch(e){}
+$('#enter').onclick=()=>{if($('#pin').value===PIN){try{sessionStorage.setItem('wsOk',CLASS)}catch(e){}open()}else{$('#gmsg').textContent='비밀번호가 달라요'}};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#enter').click()};
+
+/* 실시간 연결 */
+let es=null,poll=null;
+const live=(t,bad)=>{$('#live').innerHTML=`<b>●</b> ${esc(t)}`;$('#live').classList.toggle('bad',!!bad)};
+function setPath(path,val){
+  if(path==='/'){data=val||{};return}
+  const ks=path.split('/').filter(Boolean);let o=data;
+  for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}
+  if(val===null)delete o[ks.at(-1)];else o[ks.at(-1)]=val;
+}
+function connect(){
+  try{
+    es=new EventSource(`${DB}/winterSafety/${CLASS}.json`);
+    es.addEventListener('put',e=>{const m=JSON.parse(e.data);setPath(m.path,m.data);render();live('실시간 연결됨')});
+    es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const k in m.data)setPath((m.path==='/'?'':m.path)+'/'+k,m.data[k]);render()});
+    es.addEventListener('cancel',()=>{live('읽기 권한이 없어요 · Firebase 규칙을 확인하세요',true)});
+    es.onerror=()=>{live('연결이 끊겨 다시 연결 중…',true);if(!poll)poll=setInterval(refetch,15000)};
+  }catch(e){poll=setInterval(refetch,15000);refetch()}
+  setInterval(render,60000);
+}
+async function refetch(){try{const r=await fetch(`${DB}/winterSafety/${CLASS}.json`);if(!r.ok)throw 0;data=(await r.json())||{};render();live('15초마다 새로고침')}catch(e){live('불러오기 실패 · 인터넷이나 Firebase 규칙을 확인하세요',true)}}
+
+/* 화면 */
+const ago=t=>{if(!t)return'';const m=Math.round((Date.now()-t)/60000);return m<1?'방금':m<60?`${m}분 전`:m<1440?`${Math.round(m/60)}시간 전`:new Date(t).toLocaleDateString('ko-KR')};
+function cell(d,i){
+  const day=DAYS[i];
+  if(get(d?.done,i))return`<span class="pill done" style="--c:${day.c}">도장 · ${esc(get(d.score,i)||'')}</span>`;
+  const a=+get(d?.at,i)||0;
+  if(a>0)return`<span class="pill go2" style="--c:${day.c}">${a+1}/6 ${esc(day.steps[a]||'')}</span>`;
+  return'<span class="pill none">–</span>';
+}
+function render(){
+  $('#sums').innerHTML=DAYS.map((day,i)=>{const done=NUMS.filter(n=>get(data[n]?.done,i)).length,ing=NUMS.filter(n=>!get(data[n]?.done,i)&&(+get(data[n]?.at,i)||0)>0).length;
+    return`<div class="sum" style="--c:${day.c}"><h3>${i+1}차시 ${esc(day.t)}</h3><div class="big">${done}<small style="font-size:16px"> / ${NUMS.length}명 도장</small></div><small>하는 중 ${ing}명 · 시작 안 함 ${NUMS.length-done-ing}명</small></div>`}).join('');
+  $('#tb').innerHTML=NUMS.map(n=>{const d=data[n],on=d?.upd&&Date.now()-d.upd<180000;
+    return`<tr class="row" data-n="${n}"><td class="n">${n}</td><td class="nm">${editNames?`<input data-n="${n}" value="${esc(names[n]||'')}" maxlength="10">`:esc(names[n]||'')}</td>${DAYS.map((_,i)=>`<td>${cell(d,i)}</td>`).join('')}<td>${on?'<span class="dot"></span>':''}${esc(ago(d?.upd))}</td></tr>`}).join('');
+  const qs=[];NUMS.forEach(n=>arr(data[n]?.myq).forEach(q=>{const a=arr(q);if(a[0])qs.push([n,a[0],a[1]])}));
+  $('#ql').innerHTML=qs.length?qs.map(q=>`<li>${esc(q[1])} <span>— 정답: ${esc(q[2])} (${q[0]}번)</span></li>`).join(''):'<li style="list-style:none;margin-left:-1.4em;color:var(--soft)">아직 없어요. 도장을 받은 아이가 보너스 미션에서 만들어요.</li>';
+  $('#cpq').onclick=async e=>{try{await navigator.clipboard.writeText(qs.map((q,i)=>`${i+1}. ${q[1]} (정답: ${q[2]})`).join('\n'));e.target.textContent='복사했어요!'}catch(_){e.target.textContent='복사 실패'}setTimeout(()=>e.target.textContent='모두 복사',2000)};
+}
+$('#nameBtn').onclick=e=>{editNames=!editNames;e.target.textContent=editNames?'이름 저장하고 닫기':'이름 붙이기';
+  if(!editNames){document.querySelectorAll('.nm input').forEach(i=>{names[i.dataset.n]=i.value.trim()});try{localStorage.setItem('wsNames',JSON.stringify(names))}catch(_){}}render()};
+$('#tb').onclick=e=>{if(e.target.closest('input'))return;const r=e.target.closest('tr.row');if(r)detail(+r.dataset.n)};
+
+/* 학생 자세히 보기 */
+async function detail(n){
+  const d=data[n]||{},p=$('#pbox');
+  const sched=arr(d.sched),scr=sched.filter(v=>+v===6).length,plan=d.plan||{};
+  const rows=[
+    [['표어',plan.slogan]],
+    [['층',plan.floor],['대피 길',plan.exit1],['두 번째 방법',plan.exit2],['모이는 곳',plan.meet],['주소',plan.addr]],
+    [['화면 약속',arr(d.promises).join(', ')],['계획 속 화면',sched.length?`${scr}시간`:''],['하루 계획',sched.length?sched.map((v,k)=>`${k<4?8+k:k-4||12}시 ${ACTS[v]||'-'}`).join(' · '):''],['응원 메시지',d.cheer]],
+    [['신고 연습',arr(d.report).map(r=>r&&r.n?`${r.n}: ${r.t||''}`:'').filter(Boolean).join(' / ')],['만화 대사',arr(d.cap).map((c,k)=>c?`${k+1}컷 ${c}`:'').filter(Boolean).join(' / ')],['다짐',arr(d.pledge).concat(d.note?[d.note]:[]).join(' / ')]]];
+  p.innerHTML=`<div class="hd"><h2>${n}번 ${esc(names[n]||'')}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="rs" class="danger">이 번호 기록 지우기</button><button class="go" id="cl">닫기</button></div></div>
+  ${DAYS.map((day,i)=>`<div class="day" style="--c:${day.c}"><h3>${i+1}차시 ${esc(day.t)} · ${cell(d,i)}</h3><dl>${rows[i].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')||'<dd style="color:var(--soft)">아직 쓴 내용이 없어요</dd>'}</dl>${day.art?`<div id="img_${day.art}"></div>`:''}</div>`).join('')}`;
+  $('#panel').classList.remove('hide');
+  $('#cl').onclick=()=>$('#panel').classList.add('hide');
+  $('#rs').onclick=async e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='정말 지울까요? 그림까지 지워져요 (한 번 더)';setTimeout(()=>{delete b.dataset.sure;b.textContent='이 번호 기록 지우기'},4000);return}
+    try{await fetch(`${DB}/winterSafety/${CLASS}/${n}.json`,{method:'DELETE'});await fetch(`${DB}/winterSafetyArt/${CLASS}/${n}.json`,{method:'DELETE'});b.textContent='지웠어요';setTimeout(()=>$('#panel').classList.add('hide'),800)}catch(_){b.textContent='지우기 실패'}};
+  try{const r=await fetch(`${DB}/winterSafetyArt/${CLASS}/${n}.json`);const art=r.ok?await r.json():null;
+    for(const k of ['p0','p1','p3']){const box=document.getElementById('img_'+k);if(!box)continue;const src=art&&art[k];
+      if(typeof src==='string'&&src.startsWith('data:image/jpeg')){const im=new Image();im.alt='아이가 그린 그림';im.src=src;box.append(im)}else box.innerHTML='<small style="color:var(--soft)">그림 없음</small>'}}catch(_){}
+}
+$('#panel').onclick=e=>{if(e.target.id==='panel')$('#panel').classList.add('hide')};
+}
+</script>
+</body>
+</html>
